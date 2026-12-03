@@ -32,7 +32,7 @@
   --radius-control: 999px;
   --radius-inner: 0.625rem;
 
-  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  font-family: "Poppins", system-ui, sans-serif;
   font-size: 100%;
   line-height: 1.5;
   color: var(--ink);
@@ -233,8 +233,7 @@ a {
 
 .now__city {
   font-size: var(--step-3);
-  font-weight: 650;
-  font-variation-settings: "opsz" 48;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
@@ -276,18 +275,17 @@ a {
   font-size: clamp(3.5rem, 9vw, 6rem);
 }
 
-/* El elemento protagonista: numeral ancho y ligero, en su propia familia. */
+/* El elemento protagonista: numeral grande y ligero. */
 .now__temp {
-  font-family: "Unbounded Variable", "Bricolage Grotesque Variable", system-ui, sans-serif;
   font-size: var(--step-temp);
-  font-weight: 250;
+  font-weight: 200;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
 }
 
 .now__condition {
   font-size: var(--step-2);
-  font-weight: 450;
+  font-weight: 400;
   line-height: 1.2;
 }
 
@@ -468,22 +466,23 @@ a {
 
 .intro {
   grid-column: 1 / -1;
-  max-width: 34rem;
+  max-width: 44rem;
   margin: auto;
   text-align: center;
 }
 
 .intro__title {
   font-size: clamp(2.5rem, 7vw, 4.5rem);
-  font-weight: 250;
-  font-stretch: 80%;
-  font-variation-settings: "opsz" 96;
-  line-height: 1;
+  font-weight: 200;
+  line-height: 1.05;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .intro__text {
-  margin-top: var(--space-2);
+  max-width: 34rem;
+  margin: var(--space-2) auto 0;
+  text-wrap: pretty;
   font-size: var(--step-1);
   color: var(--ink-soft);
 }
