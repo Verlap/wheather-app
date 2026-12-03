@@ -275,10 +275,10 @@ a {
   font-size: clamp(3.5rem, 9vw, 6rem);
 }
 
-/* El elemento protagonista: numeral grande y ligero. */
+/* El elemento protagonista: numeral grande, peso light. */
 .now__temp {
   font-size: var(--step-temp);
-  font-weight: 200;
+  font-weight: 300;
   line-height: 1;
   letter-spacing: -0.04em;
 }
@@ -473,7 +473,7 @@ a {
 
 .intro__title {
   font-size: clamp(2.5rem, 7vw, 4.5rem);
-  font-weight: 200;
+  font-weight: 300;
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-wrap: balance;
