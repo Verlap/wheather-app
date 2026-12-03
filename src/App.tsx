@@ -5,7 +5,20 @@ import { CurrentWeather } from "./components/CurrentWeather";
 import { DailyForecast } from "./components/DailyForecast";
 import { DetailsPanel } from "./components/DetailsPanel";
 import { SearchBar } from "./components/SearchBar";
-import { timeOfDay } from "./weather/scenes";
+import { WeatherBackground } from "./components/WeatherBackground";
+import { getScene, timeOfDay } from "./weather/scenes";
+
+/**
+ * Solo en desarrollo: forzar el fondo con ?code=<WMO>&time=night para revisar
+ * cada escena sin depender del clima real (p. ej. ?code=99&time=night).
+ */
+const devSky = (() => {
+  if (!import.meta.env.DEV) return null;
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("code");
+  if (code == null) return null;
+  return { code: Number(code), isDay: params.get("time") !== "night" };
+})();
 
 function App() {
   const [city, setCity] = useState<GeoResult | null>(null);
@@ -35,12 +48,22 @@ function App() {
     setLoading(true);
   };
 
-  // Sin datos se asume dia; la fase 3 cambia el fondo segun la escena.
-  const time = timeOfDay(forecast?.current.isDay ?? true);
+  // Sin ciudad: cielo despejado de dia.
+  const code = devSky?.code ?? forecast?.current.code ?? 0;
+  const isDay = devSky?.isDay ?? forecast?.current.isDay ?? true;
+  const sky = getScene(code, isDay);
+  const time = timeOfDay(isDay);
   const ready = city && forecast;
 
   return (
-    <div className="app" data-time={time} data-state={ready ? "ready" : "empty"}>
+    <div
+      className="app"
+      data-scene={sky.scene}
+      data-time={time}
+      data-intensity={sky.intensity}
+      data-state={ready ? "ready" : "empty"}
+    >
+      <WeatherBackground scene={sky.scene} time={time} intensity={sky.intensity} hail={sky.hail} />
       <header className="app__search">
         <SearchBar onSelect={selectCity} autoFocus={!city} />
       </header>

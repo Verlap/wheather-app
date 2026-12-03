@@ -20,6 +20,8 @@ export interface SceneInfo {
   intensity: Intensity;
   /** Clase de Weather Icons, sin el prefijo `wi` (p. ej. "wi-day-sunny"). */
   icon: string;
+  /** Tormenta con granizo (96, 99): el fondo suma piedras de granizo. */
+  hail: boolean;
 }
 
 interface CodeStyle {
@@ -77,7 +79,12 @@ const FALLBACK = style("clear", "light", "wi-na");
  */
 export function getScene(code: number | null | undefined, isDay = true): SceneInfo {
   const s = (code != null && CODE_STYLES[code]) || FALLBACK;
-  return { scene: s.scene, intensity: s.intensity, icon: isDay ? s.day : s.night };
+  return {
+    scene: s.scene,
+    intensity: s.intensity,
+    icon: isDay ? s.day : s.night,
+    hail: code === 96 || code === 99,
+  };
 }
 
 export const timeOfDay = (isDay: boolean): TimeOfDay => (isDay ? "day" : "night");
