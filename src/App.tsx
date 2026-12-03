@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getForecast, searchCity, type Forecast, type GeoResult } from "./api/openMeteo";
 import { describeWeather } from "./api/weatherCodes";
+import { WeatherIcon } from "./components/WeatherIcon";
 
 const DEBOUNCE_MS = 400;
 const MIN_QUERY = 2;
@@ -121,6 +122,7 @@ function App() {
               <h3>Ahora ({forecast.current.time.replace("T", " ")}, {forecast.timezone})</h3>
               <ul>
                 <li>
+                  <WeatherIcon code={forecast.current.code} isDay={forecast.current.isDay} />{" "}
                   {describeWeather(forecast.current.code)} ({forecast.current.isDay ? "día" : "noche"})
                 </li>
                 <li>Temperatura: {fmt(forecast.current.temperature, forecast.units.temperature)}</li>
@@ -146,7 +148,9 @@ function App() {
                   {forecast.daily.map((d) => (
                     <tr key={d.date}>
                       <td>{formatDay(d.date)}</td>
-                      <td>{describeWeather(d.code)}</td>
+                      <td>
+                        <WeatherIcon code={d.code} /> {describeWeather(d.code)}
+                      </td>
                       <td>{fmt(d.min, forecast.units.temperature)}</td>
                       <td>{fmt(d.max, forecast.units.temperature)}</td>
                       <td>{fmt(d.rain, forecast.units.precipitation)}</td>
