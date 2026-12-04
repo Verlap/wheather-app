@@ -1,18 +1,8 @@
-import { useEffect, useState } from "react";
 import type { Forecast, GeoResult } from "../api/openMeteo";
 import { describeWeather } from "../api/weatherCodes";
 import { fmt, formatLocalNow, formatTemp } from "../lib/format";
+import { useNow } from "../lib/useNow";
 import { WeatherIcon } from "./WeatherIcon";
-
-/** Fecha y hora de la ciudad, refrescadas cada 15 s. */
-function useLocalNow(timeZone: string) {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 15_000);
-    return () => clearInterval(id);
-  }, []);
-  return formatLocalNow(timeZone, now);
-}
 
 interface Props {
   city: GeoResult;
@@ -21,7 +11,7 @@ interface Props {
 
 export function CurrentWeather({ city, forecast }: Props) {
   const { current, units } = forecast;
-  const { date, time } = useLocalNow(forecast.timezone);
+  const { date, time } = formatLocalNow(forecast.timezone, useNow());
   const region = [city.admin1, city.country].filter(Boolean).join(", ");
 
   return (
