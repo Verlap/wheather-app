@@ -128,6 +128,7 @@ a {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "now"
+    "hours"
     "days"
     "details";
   align-items: start;
@@ -139,7 +140,9 @@ a {
 @media (min-width: 64rem) {
   .app__main {
     grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr) minmax(17rem, 1fr);
-    grid-template-areas: "days now details";
+    grid-template-areas:
+      "days now details"
+      "days hours details";
     align-items: center;
   }
 }
@@ -425,16 +428,159 @@ a {
   }
 }
 
-/* Detalles de hoy */
+/* Panel derecho: un solo panel con bloques separados por lineas. */
 
 .details {
   grid-area: details;
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--space-2);
 }
+
+.details__block {
+  min-width: 0;
+  padding-block: var(--space-2);
+}
+
+.details__block + .details__block {
+  border-top: 1px solid var(--line);
+}
+
+.details__block .panel__title {
+  margin-bottom: 0.75rem;
+  font-size: var(--step-0);
+}
+
+/* Proximas horas (columna central, debajo del clima actual) */
+
+.hours-panel {
+  grid-area: hours;
+  min-width: 0;
+  padding-block: var(--space-2) 0.75rem;
+}
+
+.hours-panel .panel__title {
+  margin-bottom: 0.5rem;
+  font-size: var(--step-0);
+}
+
+.hours {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-strong) transparent;
+  padding-bottom: 0.375rem;
+  border-radius: var(--radius-inner);
+}
+
+.hour {
+  position: relative; /* contiene los textos ocultos dentro del scroll */
+  flex: 0 0 3.5rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.125rem;
+  padding: 0.375rem 0;
+  border-radius: var(--radius-inner);
+  scroll-snap-align: start;
+}
+
+.hour:first-child {
+  background: var(--glass);
+}
+
+.hour__time {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.hour__icon {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.hour__temp {
+  font-weight: 600;
+}
+
+.hour__rain {
+  min-height: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--cold);
+}
+
+/* Sol */
+
+.sun__arc {
+  display: block;
+  width: 100%;
+  max-height: 5.5rem;
+  overflow: visible;
+}
+
+.sun__horizon {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.sun__track {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+  opacity: 0.6;
+}
+
+.sun__progress {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.sun__dot {
+  fill: var(--sun);
+  filter: drop-shadow(0 0 6px var(--sun));
+}
+
+.sun__times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.375rem;
+}
+
+.sun__times > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.sun__times > div:last-child {
+  text-align: end;
+}
+
+.sun__times dt {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.sun__times dd {
+  font-weight: 600;
+}
+
+.sun__status {
+  margin-top: 0.25rem;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* Hoy en detalle */
 
 .details__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--space-2) var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-2);
 }
 
 .detail {
@@ -457,9 +603,77 @@ a {
 }
 
 .detail__value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.detail__note {
+  font-size: var(--step--1);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.detail__arrow {
+  display: inline-block;
+  transform: rotate(var(--deg));
+}
+
+/* Calidad del aire */
+
+.air__reading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+}
+
+.air__value {
   font-size: var(--step-2);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1;
+}
+
+.air__label {
+  font-weight: 500;
+}
+
+/* Escala EPA de 0 a 300: el marcador indica el valor actual. */
+.air__scale {
+  position: relative;
+  height: 0.375rem;
+  margin-block: 0.75rem 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #5fd38a 0% 16.7%,
+    #f2d45c 16.7% 33.3%,
+    #f5a04a 33.3% 50%,
+    #ef5b5b 50% 66.7%,
+    #b47ae0 66.7% 100%
+  );
+}
+
+.air__marker {
+  position: absolute;
+  top: 50%;
+  left: var(--at);
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--level);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgb(5 15 35 / 0.4);
+}
+
+.air__pm,
+.air__status {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
 }
 
 /* ---------- Estado vacio ---------- */
