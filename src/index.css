@@ -189,6 +189,7 @@ a {
   border: 0;
   border-radius: var(--radius-inner);
   cursor: pointer;
+  overflow-wrap: anywhere; /* nombres largos sin espacios no deben salirse del popover */
 }
 
 .search__result:hover,
@@ -214,6 +215,12 @@ a {
   align-items: center;
   text-align: center;
   text-shadow: 0 1px 12px var(--shadow);
+}
+
+/* Nombres de ciudad largos y sin espacios se parten en vez de salirse del ancho. */
+.now__place {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .now__city {
